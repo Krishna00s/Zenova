@@ -11,6 +11,15 @@ next-env.d.ts
 *.local
 *.tsbuildinfo
 
+# Deployment & generated audit artifacts
+.vercel/
+coverage/
+playwright-report/
+lighthouse-report*
+*.lighthouse.json
+tmp_*
+*.bak
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
