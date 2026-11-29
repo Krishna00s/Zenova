@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F5F2E9;
+  --color-stone: #ECE8DD;
+  --color-mineral: #D5DECD;
+  --color-forest: #14291F;
+  --color-forest-deep: #0B100D;
+  --color-sage: #A7BCAC;
+  --color-ink: #111A15;
+  --color-ink-muted: #425049;
+  --color-rule: #D6D3C9;
+
+  --font-editorial: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-ivory: #F5F2E9;
+  --bg-stone: #ECE8DD;
+  --bg-forest: #14291F;
+  --bg-black: #0B100D;
+  --text-ink: #111A15;
+  --text-muted: #425049;
+  --accent-sage: #A7BCAC;
+
+  /* Swiss Motion Timing Tokens */
+  --motion-micro: 180ms;
+  --motion-section: 500ms;
+  --motion-editorial: 750ms;
+  --ease-swiss: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--text-ink);
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-sans,
+.font-mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F2E9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5C8BE;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #14291F;
+}
+
+/* Focus visibility for keyboard accessibility across light and dark surfaces */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes zenova-exhibit-in {
+  from {
+    opacity: 0.45;
+    transform: translateY(6px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zenova-exhibit-enter {
+  animation: zenova-exhibit-in 380ms var(--ease-swiss) both;
+}
+
+@keyframes zenova-panel-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zenova-panel-enter {
+  animation: zenova-panel-in 320ms var(--ease-swiss) both;
+}
+
+/* Swiss Motion Utilities */
+.swiss-arrow {
+  transition: transform var(--motion-micro) var(--ease-swiss);
+}
+.group:hover .swiss-arrow,
+.group:focus-visible .swiss-arrow {
+  transform: translate(3px, -3px);
+}
+
+.swiss-press {
+  transition: transform var(--motion-micro) var(--ease-swiss),
+              background-color var(--motion-micro) var(--ease-swiss),
+              border-color var(--motion-micro) var(--ease-swiss);
+}
+.swiss-press:active {
+  transform: scale(0.98);
+}
+
+.swiss-image-frame img {
+  transition: transform var(--motion-editorial) var(--ease-swiss);
+}
+.group:hover .swiss-image-frame img,
+.swiss-image-frame:hover img {
+  transform: scale(1.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .group:hover .swiss-arrow,
+  .group:focus-visible .swiss-arrow,
+  .swiss-press:active,
+  .group:hover .swiss-image-frame img,
+  .swiss-image-frame:hover img {
+    transform: none !important;
+  }
+}

@@ -1,128 +1,147 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Container } from '../ui/Container';
-import { ROUTES } from '../../constants/routes';
-import { Instagram, Linkedin, Twitter } from 'lucide-react';
+import Link from 'next/link';
+import { ROUTES } from '@/constants/routes';
+import { CONTACT_CONFIG, getWhatsAppUrl, getMailtoUrl } from '@/config/contact';
+import { BRAND_CONFIG } from '@/config/brand';
+import { ZenovaLogoIcon } from '@/components/ui/ZenovaLogoIcon';
+import { ArrowUpRight } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const location = useLocation();
-  const isServicePage = location.pathname.startsWith('/services');
-
   return (
-    <footer
-      className={`transition-colors duration-500 pt-12 sm:pt-16 md:pt-20 pb-6 sm:pb-8 md:pb-10 border-t ${
-        isServicePage
-          ? 'bg-near-black text-soft-white border-slate-800'
-          : 'bg-warm-lavender text-near-black border-muted-lavender/50'
-      }`}
-    >
-      <Container>
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 lg:gap-12 mb-10 sm:mb-12">
-          {/* Brand Vision Column */}
-          <div className="md:col-span-2 space-y-4">
-            <Link
-              to={ROUTES.HOME}
-              className={`flex items-center gap-2.5 text-2xl font-editorial font-bold ${
-                isServicePage ? 'text-soft-white' : 'text-deep-violet'
-              }`}
-            >
-              <img
-                src="/media/zenova_logo_transparent.png"
-                alt="Zenova Brand Emblem Logo Icon"
-                className="w-7 h-7 object-contain"
-              />
-              <span className="font-sans font-bold tracking-widest text-lg">ZENOVA</span>
-            </Link>
-            <p className={`text-sm max-w-sm leading-relaxed ${isServicePage ? 'text-soft-white/70' : 'text-neutral-slate'}`}>
-              We build digital experiences that help brands connect, grow, and make a real impact.
+    <footer className="bg-forest-deep text-ivory border-t border-ivory/15">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-18 lg:py-20">
+        {/* Top Row: Brand & Editorial Statement */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-ivory/12">
+          <div className="lg:col-span-5 space-y-5">
+            <div className="flex items-center gap-3">
+              <ZenovaLogoIcon variant="ivory" size={28} />
+              <span className="font-sans font-semibold tracking-[0.16em] text-sm uppercase">
+                Zenova Enterprises
+              </span>
+            </div>
+
+            <p className="font-editorial text-2xl sm:text-3xl leading-snug text-ivory/90 max-w-md">
+              {BRAND_CONFIG.philosophy.summary}
             </p>
-            {/* Social Icons */}
-            <div className={`flex items-center gap-4 pt-2 ${isServicePage ? 'text-soft-white' : 'text-deep-violet'}`}>
-              <a href="https://www.instagram.com/zenova_enterprises/" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:opacity-75 transition-opacity">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="https://www.linkedin.com/in/zenova-enterprises-997824428/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:opacity-75 transition-opacity">
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:opacity-75 transition-opacity">
-                <Twitter className="w-5 h-5" />
-              </a>
+
+            <p className="text-xs uppercase tracking-[0.18em] text-sage">
+              {BRAND_CONFIG.identity.tagline}
+            </p>
+          </div>
+
+          {/* Navigation Columns */}
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            {/* Explore */}
+            <div className="space-y-3.5">
+              <h3 className="text-xs uppercase tracking-[0.16em] text-sage font-semibold">
+                Explore
+              </h3>
+              <ul className="space-y-2.5 text-sm text-ivory/80">
+                <li>
+                  <Link href={ROUTES.HOME} prefetch={false} className="hover:text-ivory transition-colors">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href={ROUTES.WORK.ROOT} prefetch={false} className="hover:text-ivory transition-colors">
+                    Work
+                  </Link>
+                </li>
+                <li>
+                  <Link href={ROUTES.SERVICES.ROOT} prefetch={false} className="hover:text-ivory transition-colors">
+                    Services
+                  </Link>
+                </li>
+                <li>
+                  <Link href={ROUTES.ABOUT} prefetch={false} className="hover:text-ivory transition-colors">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link href={ROUTES.CONTACT} prefetch={false} className="hover:text-ivory transition-colors">
+                    Contact
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Direct Contact */}
+            <div className="space-y-3.5">
+              <h3 className="text-xs uppercase tracking-[0.16em] text-sage font-semibold">
+                Direct Contact
+              </h3>
+              <ul className="space-y-2.5 text-sm text-ivory/80">
+                <li>
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-ivory transition-colors"
+                  >
+                    <span>WhatsApp</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-sage" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={CONTACT_CONFIG.phone.telLink}
+                    className="hover:text-ivory transition-colors"
+                  >
+                    {CONTACT_CONFIG.phone.display}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getMailtoUrl('Project Inquiry — Zenova Enterprises')}
+                    className="hover:text-ivory transition-colors break-all"
+                  >
+                    {CONTACT_CONFIG.email.primary}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Social */}
+            <div className="space-y-3.5 col-span-2 sm:col-span-1">
+              <h3 className="text-xs uppercase tracking-[0.16em] text-sage font-semibold">
+                Social
+              </h3>
+              <ul className="space-y-2.5 text-sm text-ivory/80">
+                <li>
+                  <a
+                    href={CONTACT_CONFIG.social.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-ivory transition-colors"
+                  >
+                    <span>Instagram</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-sage" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={CONTACT_CONFIG.social.linkedin.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-ivory transition-colors"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-sage" />
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
-
-          {/* Company Column */}
-          <div className="space-y-3">
-            <h4 className={`text-xs font-mono uppercase tracking-wider font-semibold ${isServicePage ? 'text-soft-white' : 'text-deep-violet'}`}>
-              Company
-            </h4>
-            <ul className={`space-y-2 text-sm ${isServicePage ? 'text-soft-white/70' : 'text-neutral-slate'}`}>
-              <li><Link to={ROUTES.ABOUT} className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}>About Us</Link></li>
-              <li><Link to={ROUTES.HOME} className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}>What We Do</Link></li>
-              <li><Link to={ROUTES.WORK.ROOT} className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}>Our Work</Link></li>
-              <li><a href="#careers" className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}>Careers</a></li>
-            </ul>
-          </div>
-
-          {/* Services Column */}
-          <div className="space-y-3">
-            <h4 className={`text-xs font-mono uppercase tracking-wider font-semibold ${isServicePage ? 'text-soft-white' : 'text-deep-violet'}`}>
-              Services
-            </h4>
-            <ul className={`space-y-2 text-sm ${isServicePage ? 'text-soft-white/70' : 'text-neutral-slate'}`}>
-              <li><Link to={ROUTES.SERVICES.WEB_DEV} className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}>Web Development</Link></li>
-              <li><Link to={ROUTES.SERVICES.VIDEO_EDITING} className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}>Video Editing</Link></li>
-              <li><Link to={ROUTES.SERVICES.AD_CREATION} className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}>Ad Creation & Distribution</Link></li>
-              <li><Link to={ROUTES.SERVICES.PAID_PROMOTIONS} className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}>Paid Promotions & Collaborations</Link></li>
-            </ul>
-          </div>
-
-          {/* Let's Connect Column */}
-          <div className="space-y-3">
-            <h4 className={`text-xs font-mono uppercase tracking-wider font-semibold ${isServicePage ? 'text-soft-white' : 'text-deep-violet'}`}>
-              Let's Connect
-            </h4>
-            <ul className={`space-y-2 text-sm ${isServicePage ? 'text-soft-white/70' : 'text-neutral-slate'}`}>
-              <li>
-                <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=krishnaoncreation@gmail.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}
-                >
-                  krishnaoncreation@gmail.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/919693821174?text=Hi%20Zenova%20Team,%20I'd%20like%20to%20discuss%20a%20project!"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}
-                >
-                  WhatsApp: +91 96938 21174
-                </a>
-              </li>
-              <li><a href="tel:+919693821174" className={isServicePage ? 'hover:text-soft-white transition-colors' : 'hover:text-deep-violet transition-colors'}>+91 96938 21174</a></li>
-              <li className={`text-xs ${isServicePage ? 'text-soft-white/50' : 'text-neutral-slate/70'}`}>Ranchi, India</li>
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom Copyright & Flower Emblem */}
-        <div className={`pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4 text-xs ${
-          isServicePage
-            ? 'border-slate-800 text-soft-white/50'
-            : 'border-muted-lavender/60 text-neutral-slate/70'
-        }`}>
-          <p>© 2025 Zenova. All rights reserved.</p>
-          <div className={`flex items-center gap-2 ${isServicePage ? 'text-soft-white' : 'text-deep-violet'}`}>
-            <span className={`w-2 h-2 rounded-full ${isServicePage ? 'bg-soft-white' : 'bg-deep-violet'}`} />
-            <span className="font-editorial italic">Made with care. Built to grow with you.</span>
-          </div>
+        {/* Bottom Copyright Line */}
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ivory/60">
+          <p>&copy; {new Date().getFullYear()} Zenova Enterprises. All rights reserved.</p>
+          <p className="uppercase tracking-[0.18em]">
+            Don&apos;t Compete. Stand Apart.
+          </p>
         </div>
-      </Container>
+      </div>
     </footer>
   );
 };
-
-export default Footer;

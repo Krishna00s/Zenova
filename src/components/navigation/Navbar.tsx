@@ -1,264 +1,155 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ROUTES } from '../../constants/routes';
-import { Button } from '../ui/Button';
-import { ArrowUpRight, Menu, X, ChevronDown, Code, Video, Megaphone, Share2 } from 'lucide-react';
+'use client';
+
+import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { ROUTES } from '@/constants/routes';
+import { getWhatsAppUrl } from '@/config/contact';
+import { ZenovaLogoIcon } from '@/components/ui/ZenovaLogoIcon';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [capabilitiesDropdown, setCapabilitiesDropdown] = useState(false);
-  const location = useLocation();
-
-  const isServicePage = location.pathname.startsWith('/services');
+  const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname() || '/';
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const serviceSubmenu = [
-    { label: 'Web Engineering', path: ROUTES.SERVICES.WEB_DEV, icon: Code, desc: 'Bespoke web platforms & web apps' },
-    { label: 'Video Production', path: ROUTES.SERVICES.VIDEO_EDITING, icon: Video, desc: 'Cinematic brand films & reels' },
-    { label: 'Ad Creatives & Ads', path: ROUTES.SERVICES.AD_CREATION, icon: Megaphone, desc: 'Meta, Google & TikTok campaigns' },
-    { label: 'Creator Promotions', path: ROUTES.SERVICES.PAID_PROMOTIONS, icon: Share2, desc: 'Influencer whitelisting & networks' },
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
+  const navLinks = [
+    { label: 'Work', href: ROUTES.WORK.ROOT },
+    { label: 'Services', href: ROUTES.SERVICES.ROOT },
+    { label: 'About', href: ROUTES.ABOUT },
+    { label: 'Contact', href: ROUTES.CONTACT },
   ];
+
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 sm:py-5 px-6 sm:px-12 border-b ${
-        isServicePage
-          ? isScrolled
-            ? 'bg-[#FAFAFA]/95 backdrop-blur-md border-slate-200 shadow-xs'
-            : 'bg-[#FAFAFA]/80 backdrop-blur-sm border-slate-200/60'
-          : isScrolled
-          ? 'bg-soft-white/95 backdrop-blur-md border-muted-lavender/60 shadow-xs'
-          : 'bg-soft-white/80 backdrop-blur-sm border-muted-lavender/30'
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b ${
+        scrolled
+          ? 'bg-ivory/95 backdrop-blur-md border-ink/12'
+          : 'bg-ivory/85 backdrop-blur-xs border-ink/8'
       }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Brand Logo */}
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+        {/* Brand Identity */}
         <Link
-          to={ROUTES.HOME}
-          onClick={() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className={`group flex items-center gap-2.5 text-2xl font-editorial font-bold tracking-tight transition-colors ${
-            isServicePage
-              ? 'text-near-black hover:text-slate-700'
-              : 'text-near-black hover:text-deep-violet'
-          }`}
+          href={ROUTES.HOME}
+          prefetch={false}
+          className="inline-flex items-center gap-2.5 text-ink hover:opacity-80 transition-opacity min-h-[44px]"
+          aria-label="Zenova Enterprises Home"
         >
-          <img
-            src="/media/zenova_logo_transparent.png"
-            alt="Zenova Brand Emblem Logo Icon"
-            className="w-7 h-7 object-contain group-hover:scale-105 transition-transform"
-          />
-          <span className="font-sans font-bold tracking-widest text-lg">ZENOVA</span>
+          <ZenovaLogoIcon variant="forest" size={26} />
+          <span className="font-sans font-semibold tracking-[0.18em] text-sm uppercase text-ink">
+            Zenova
+          </span>
         </Link>
 
-        {/* Center Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8">
-          <Link
-            to={ROUTES.HOME}
-            className={`text-sm font-medium transition-colors ${
-              location.pathname === ROUTES.HOME
-                ? isServicePage
-                  ? 'text-near-black font-semibold'
-                  : 'text-deep-violet font-semibold'
-                : 'text-near-black/70 hover:text-deep-violet'
-            }`}
-          >
-            Home
-          </Link>
-
-          <Link
-            to={ROUTES.ABOUT}
-            className={`text-sm font-medium transition-colors ${
-              location.pathname === ROUTES.ABOUT
-                ? isServicePage
-                  ? 'text-near-black font-semibold'
-                  : 'text-deep-violet font-semibold'
-                : 'text-near-black/70 hover:text-deep-violet'
-            }`}
-          >
-            About Us
-          </Link>
-
-          {/* Services Hover Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setCapabilitiesDropdown(true)}
-            onMouseLeave={() => setCapabilitiesDropdown(false)}
-          >
-            <Link
-              to={ROUTES.SERVICES.WEB_DEV}
-              className={`text-sm font-medium transition-colors flex items-center gap-1 py-1 ${
-                isServicePage
-                  ? 'text-near-black font-semibold'
-                  : location.pathname.startsWith('/services')
-                  ? 'text-deep-violet font-semibold'
-                  : 'text-near-black/70 hover:text-deep-violet'
-              }`}
-            >
-              <span>Services</span>
-              <ChevronDown className="w-3.5 h-3.5" />
-            </Link>
-
-            {capabilitiesDropdown && (
-              <div
-                className={`absolute top-full left-1/2 -translate-x-1/2 w-72 p-3 backdrop-blur-xl rounded-2xl shadow-2xl space-y-1 pt-2 border ${
-                  isServicePage
-                    ? 'bg-[#FAFAFA]/95 border-slate-200'
-                    : 'bg-soft-white/95 border-muted-lavender/80'
+        {/* Desktop Minimal Swiss Navigation */}
+        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-10">
+          {navLinks.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={false}
+                className={`text-sm tracking-tight transition-colors py-1 relative ${
+                  active
+                    ? 'text-ink font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-forest'
+                    : 'text-ink-muted hover:text-ink font-normal'
                 }`}
               >
-                {serviceSubmenu.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.label}
-                      to={item.path}
-                      className={`flex items-start gap-3 p-2.5 rounded-xl transition-colors group ${
-                        isServicePage
-                          ? 'hover:bg-slate-100'
-                          : 'hover:bg-warm-lavender/60'
-                      }`}
-                    >
-                      <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                          isServicePage
-                            ? 'bg-slate-100 text-near-black group-hover:bg-near-black group-hover:text-soft-white'
-                            : 'bg-warm-lavender text-deep-violet group-hover:bg-deep-violet group-hover:text-soft-white'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div
-                          className={`text-xs font-bold transition-colors ${
-                            isServicePage
-                              ? 'text-near-black group-hover:text-slate-800'
-                              : 'text-near-black group-hover:text-deep-violet'
-                          }`}
-                        >
-                          {item.label}
-                        </div>
-                        <p className="card-body-text text-[10px] text-neutral-slate">{item.desc}</p>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          <Link
-            to={ROUTES.WORK.ROOT}
-            className={`text-sm font-medium transition-colors ${
-              location.pathname === ROUTES.WORK.ROOT
-                ? isServicePage
-                  ? 'text-near-black font-semibold'
-                  : 'text-deep-violet font-semibold'
-                : 'text-near-black/70 hover:text-deep-violet'
-            }`}
-          >
-            Work
-          </Link>
-
-          <Link
-            to={ROUTES.CONTACT}
-            className={`text-sm font-medium transition-colors ${
-              location.pathname === ROUTES.CONTACT
-                ? isServicePage
-                  ? 'text-near-black font-semibold'
-                  : 'text-deep-violet font-semibold'
-                : 'text-near-black/70 hover:text-deep-violet'
-            }`}
-          >
-            Contact
-          </Link>
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Right CTA Button */}
+        {/* Desktop Conversation CTA */}
         <div className="hidden md:flex items-center gap-4">
-          <Link to={ROUTES.CONTACT}>
-            <Button
-              variant="primary"
-              size="md"
-              className={`gap-1.5 px-6 py-2.5 rounded-full text-xs font-semibold shadow-md ${
-                isServicePage ? 'bg-near-black hover:bg-slate-800 text-soft-white' : ''
-              }`}
-            >
-              Let's Talk <ArrowUpRight className="w-4 h-4" />
-            </Button>
-          </Link>
+          <a
+            href={getWhatsAppUrl("Hi Zenova, I'd like to discuss a project.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-ivory text-xs font-medium tracking-wide hover:bg-forest-deep transition-colors"
+          >
+            <span>Let&apos;s talk</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </div>
 
-        {/* Mobile Hamburger Toggle */}
+        {/* Mobile Hamburger */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-near-black rounded-full hover:bg-warm-lavender transition-colors"
-          aria-label="Toggle Navigation Menu"
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setMobileMenuOpen((v) => !v)}
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/15 text-ink hover:bg-stone transition-colors"
+          aria-expanded={mobileMenuOpen}
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div
-          className={`md:hidden mt-4 p-6 backdrop-blur-xl border rounded-2xl shadow-xl flex flex-col gap-4 ${
-            isServicePage
-              ? 'bg-[#FAFAFA]/95 border-slate-200'
-              : 'bg-soft-white/95 border-muted-lavender'
-          }`}
-        >
-          <Link to={ROUTES.HOME} onClick={() => setMobileMenuOpen(false)} className="py-2 text-base font-editorial font-bold text-near-black border-b border-muted-lavender/40">
-            Home
-          </Link>
-          <Link to={ROUTES.ABOUT} onClick={() => setMobileMenuOpen(false)} className="py-2 text-base font-editorial font-bold text-near-black border-b border-muted-lavender/40">
-            About Us
-          </Link>
-
-          {/* Services Submenu on Mobile */}
-          <div className="space-y-2 py-2 border-b border-muted-lavender/40">
-            <span className={`text-xs font-mono uppercase font-extrabold ${isServicePage ? 'text-near-black' : 'text-deep-violet'}`}>
-              Services
-            </span>
-            <div className="pl-3 space-y-2 pt-1">
-              {serviceSubmenu.map((item) => (
+        <div className="md:hidden bg-ivory border-t border-ink/12 px-5 py-8 min-h-[calc(100vh-4rem)] flex flex-col justify-between">
+          <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-ink/10">
+            {navLinks.map((item) => {
+              const active = isActive(item.href);
+              return (
                 <Link
-                  key={item.label}
-                  to={item.path}
+                  key={item.href}
+                  href={item.href}
+                  prefetch={false}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block text-sm font-sans font-semibold text-near-black hover:text-deep-violet"
+                  className={`py-4 text-xl font-sans font-semibold tracking-tight flex items-center justify-between min-h-[52px] ${
+                    active ? 'text-forest' : 'text-ink'
+                  }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="w-4 h-4 text-ink-muted" />
                 </Link>
-              ))}
-            </div>
+              );
+            })}
+          </nav>
+
+          <div className="pt-6 border-t border-ink/10">
+            <a
+              href={getWhatsAppUrl("Hi Zenova, I'd like to discuss a project.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-forest text-ivory text-sm font-semibold min-h-[48px]"
+            >
+              <span>Let&apos;s talk on WhatsApp</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
-
-          <Link to={ROUTES.WORK.ROOT} onClick={() => setMobileMenuOpen(false)} className="py-2 text-base font-editorial font-bold text-near-black border-b border-muted-lavender/40">
-            Work
-          </Link>
-          <Link to={ROUTES.CONTACT} onClick={() => setMobileMenuOpen(false)} className="py-2 text-base font-editorial font-bold text-near-black border-b border-muted-lavender/40">
-            Contact
-          </Link>
-
-          <Link to={ROUTES.CONTACT} onClick={() => setMobileMenuOpen(false)} className="pt-2">
-            <Button variant="primary" size="md" className="w-full justify-center gap-1.5 py-3 rounded-full text-xs font-bold">
-              Let's Talk <ArrowUpRight className="w-4 h-4" />
-            </Button>
-          </Link>
         </div>
       )}
     </header>

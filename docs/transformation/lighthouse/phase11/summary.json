@@ -1,0 +1,191 @@
+[
+  {
+    "route": "home",
+    "path": "/",
+    "mobileMedian": {
+      "perf": 92,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 905,
+      "lcpMs": 3311,
+      "tbtMs": 20,
+      "cls": 0,
+      "kb": 395
+    },
+    "desktop": {
+      "perf": 99,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 245,
+      "lcpMs": 846,
+      "siMs": 400,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 699
+    }
+  },
+  {
+    "route": "work",
+    "path": "/work/",
+    "mobileMedian": {
+      "perf": 93,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 756,
+      "lcpMs": 3284,
+      "tbtMs": 18,
+      "cls": 0,
+      "kb": 422
+    },
+    "desktop": {
+      "perf": 99,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 206,
+      "lcpMs": 895,
+      "siMs": 359,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 861
+    }
+  },
+  {
+    "route": "work-amrit-palace",
+    "path": "/work/amrit-palace/",
+    "mobileMedian": {
+      "perf": 97,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 755,
+      "lcpMs": 2646,
+      "tbtMs": 19,
+      "cls": 0,
+      "kb": 300
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 205,
+      "lcpMs": 610,
+      "siMs": 205,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 358
+    }
+  },
+  {
+    "route": "services",
+    "path": "/services/",
+    "mobileMedian": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 904,
+      "lcpMs": 904,
+      "tbtMs": 19,
+      "cls": 0,
+      "kb": 472
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 245,
+      "lcpMs": 245,
+      "siMs": 352,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 472
+    }
+  },
+  {
+    "route": "service-web-dev",
+    "path": "/services/web-development/",
+    "mobileMedian": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 754,
+      "lcpMs": 754,
+      "tbtMs": 19,
+      "cls": 0,
+      "kb": 297
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 204,
+      "lcpMs": 204,
+      "siMs": 204,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 297
+    }
+  },
+  {
+    "route": "about",
+    "path": "/about/",
+    "mobileMedian": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 754,
+      "lcpMs": 754,
+      "tbtMs": 18,
+      "cls": 0,
+      "kb": 331
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 204,
+      "lcpMs": 204,
+      "siMs": 304,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 331
+    }
+  },
+  {
+    "route": "contact",
+    "path": "/contact/",
+    "mobileMedian": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 754,
+      "lcpMs": 754,
+      "tbtMs": 13,
+      "cls": 0,
+      "kb": 227
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 205,
+      "lcpMs": 205,
+      "siMs": 205,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 227
+    }
+  }
+]

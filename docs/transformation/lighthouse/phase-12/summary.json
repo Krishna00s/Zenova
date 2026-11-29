@@ -1,0 +1,158 @@
+[
+  {
+    "route": "home",
+    "path": "/",
+    "mobile": {
+      "perf": 92,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 910,
+      "lcpMs": 3308,
+      "tbtMs": 53,
+      "cls": 0,
+      "kb": 331
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 246,
+      "lcpMs": 764,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 447
+    }
+  },
+  {
+    "route": "work",
+    "path": "/work/",
+    "mobile": {
+      "perf": 95,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 755,
+      "lcpMs": 2956,
+      "tbtMs": 24,
+      "cls": 0,
+      "kb": 358
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 208,
+      "lcpMs": 664,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 881
+    }
+  },
+  {
+    "route": "work-amrit-palace",
+    "path": "/work/amrit-palace/",
+    "mobile": {
+      "perf": 96,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 758,
+      "lcpMs": 2726,
+      "tbtMs": 20,
+      "cls": 0,
+      "kb": 298
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 208,
+      "lcpMs": 616,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 355
+    }
+  },
+  {
+    "route": "services",
+    "path": "/services/",
+    "mobile": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 908,
+      "lcpMs": 908,
+      "tbtMs": 16,
+      "cls": 0,
+      "kb": 276
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 248,
+      "lcpMs": 248,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 276
+    }
+  },
+  {
+    "route": "about",
+    "path": "/about/",
+    "mobile": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 757,
+      "lcpMs": 757,
+      "tbtMs": 32,
+      "cls": 0,
+      "kb": 226
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 208,
+      "lcpMs": 208,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 226
+    }
+  },
+  {
+    "route": "contact",
+    "path": "/contact/",
+    "mobile": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 757,
+      "lcpMs": 757,
+      "tbtMs": 35,
+      "cls": 0,
+      "kb": 224
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 207,
+      "lcpMs": 207,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 224
+    }
+  }
+]
