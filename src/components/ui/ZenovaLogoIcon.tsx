@@ -1,14 +1,14 @@
 import React from 'react';
 
 interface ZenovaLogoIconProps {
-  variant?: 'forest' | 'ivory';
+  variant?: 'forest' | 'ivory' | 'amber';
   className?: string;
   size?: number;
 }
 
 /**
  * Zenova emblem preserving the original interlocking Z monogram geometry,
- * adapted to monochromatic forest-green (#14291F) or ivory (#F5F2E9) variants.
+ * adapted to monochromatic forest-green (#14291F), ivory (#F5F2E9), or studio amber (#F5B700) variants.
  */
 export const ZenovaLogoIcon: React.FC<ZenovaLogoIconProps> = ({
   variant = 'forest',
@@ -16,9 +16,12 @@ export const ZenovaLogoIcon: React.FC<ZenovaLogoIconProps> = ({
   size,
 }) => {
   const style = size ? { width: `${size}px`, height: `${size}px` } : undefined;
-  const circleFill = variant === 'ivory' ? '#F5F2E9' : '#14291F';
-  const strokeColor = variant === 'ivory' ? '#D5DECD' : '#1F3A2C';
-  const monogramFill = variant === 'ivory' ? '#14291F' : '#F5F2E9';
+  const circleFill =
+    variant === 'ivory' ? '#F5F2E9' : variant === 'amber' ? '#F5B700' : '#14291F';
+  const strokeColor =
+    variant === 'ivory' ? '#D5DECD' : variant === 'amber' ? '#E2A800' : '#1F3A2C';
+  const monogramFill =
+    variant === 'ivory' || variant === 'amber' ? '#14291F' : '#F5F2E9';
 
   return (
     <svg

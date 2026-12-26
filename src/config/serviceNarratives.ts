@@ -36,68 +36,68 @@ export const SERVICE_NARRATIVES: Record<string, ServiceNarrative> = {
   },
   'video-editing': {
     problem:
-      'Raw phone footage or rushed edits with muffled audio and unclear pacing get scrolled past within seconds, failing to explain what makes your business worth paying attention to.',
+      'Shaky phone videos or rushed edits with noisy sound get scrolled past in seconds, before anyone sees what makes your business worth visiting.',
     whyItMatters:
-      'People watch short-form video daily before they ever visit a store or book a service. Clear editing turns everyday footage into focused visual stories that hold attention.',
+      'People watch short videos every day before they ever visit a shop or book a service. Clean editing turns everyday footage into stories people actually finish watching.',
     solutionSummary:
-      'Structured short-form reels, product showcases, and brand introductions with intentional opening hooks, clean audio balancing, readable captions, and steady color grading.',
+      'Short reels, product showcases, and brand videos edited with an attention-grabbing opening, clear sound, readable captions, and clean color.',
     visualType: 'video-craft',
-    visualLabel: 'Studio Production & Editing Workflow',
+    visualLabel: 'How We Edit Videos',
     connectedSlugs: ['social-media', 'ad-creation'],
   },
   'ad-creation': {
     problem:
-      'Paying to boost generic flyers or cluttered graphics wastes budget because people scroll straight past ads that do not immediately speak to their need.',
+      'Paying to boost a cluttered flyer or a boring post wastes your money because people scroll straight past it.',
     whyItMatters:
-      'Creative quality determines whether someone pauses to read your offer. Clear headlines, strong visual framing, and honest messaging give every rupee of ad spend a better chance to work.',
+      'Good ads make people stop and understand what you offer in two seconds. Clear headlines and honest visuals give every rupee of ad spend a real chance to work.',
     solutionSummary:
-      'Focused static and video ad creative built around a clear hook, a straightforward explanation of your offer, and an unmistakable next step.',
+      'Clean photo and video ads built around one clear message, strong visuals, and an easy next step for customers.',
     visualType: 'ad-anatomy',
-    visualLabel: 'Illustrative Creative & Messaging Structure',
+    visualLabel: 'Example Ad & Messaging Layout',
     connectedSlugs: ['paid-promotions', 'video-editing'],
   },
   'paid-promotions': {
     problem:
-      'Running ads without audience structure, proper landing destinations, or regular pacing checks leads to clicks from the wrong locations and unclear results.',
+      'Running ads without choosing the right local area, audience, or page to send people to brings clicks from the wrong places and leaves you guessing.',
     whyItMatters:
-      'Paid campaigns should put your business in front of people in your actual service area who are likely to care — and send them to a website or WhatsApp flow ready to receive them.',
+      'Paid ads should show your business to people in your actual area who need what you sell — and send them straight to your website or WhatsApp.',
     solutionSummary:
-      'Structured Meta and Google campaign setup, geographic and interest targeting, budget pacing, and plain-English updates on what the campaign is showing.',
+      'Smart Meta and Google ad setup, local area targeting, careful daily budgets, and plain-English updates on how the campaign is doing.',
     visualType: 'campaign-pacing',
-    visualLabel: 'Campaign Structure & Landing Handoff',
+    visualLabel: 'How an Ad Reaches Your Customer',
     connectedSlugs: ['ad-creation', 'web-development'],
   },
   'social-media': {
     problem:
-      'Inconsistent posting, outdated bios, and mismatched graphics make an active business look neglected when a customer checks Instagram or LinkedIn.',
+      'Going weeks without posting, outdated page bios, and mismatched designs make a busy, active business look closed when customers check Instagram.',
     whyItMatters:
-      'Customers routinely check social profiles to verify that a business is real, active, and trustworthy. Calm, consistent publishing builds familiarity over time.',
+      'People check your Instagram or LinkedIn to see if your business is active, real, and worth trusting. Steady, good-looking posts keep your name familiar.',
     solutionSummary:
-      'A steady monthly publishing rhythm, organized profile highlights, cohesive visual templates, and straightforward captions aligned with your actual work.',
+      'Regular weekly posts, tidy profile highlights, matching graphics, and clear captions that reflect the real work you do.',
     visualType: 'social-rhythm',
-    visualLabel: 'Concept Presentation — Consistent Profile & Feed Rhythm',
+    visualLabel: 'Illustrative Profile & Weekly Post Example',
     connectedSlugs: ['video-editing', 'digital-marketing'],
   },
   'digital-marketing': {
     problem:
-      'Having a website, a social page, and a Google listing that do not connect — or contain conflicting hours, numbers, and descriptions — confuses both search engines and customers.',
+      'Having a website, an Instagram page, and a Google listing that do not match — or show different phone numbers and missing details — confuses both Google and your customers.',
     whyItMatters:
-      'Discovery happens across multiple touchpoints. When your Google Business Profile, website structure, and brand messaging reinforce each other, customers find you and trust you faster.',
+      'Customers check Google, your website, and your social pages before reaching out. When all of them match and look clear, people find you faster and trust you sooner.',
     solutionSummary:
-      'A practical presence review, Google Business Profile optimization, local search alignment, and clear messaging connecting discovery directly to customer enquiries.',
+      'A full checkup of your online presence, Google Business Profile setup, local search improvements, and clear branding that brings customers straight to your door or phone.',
     visualType: 'search-profile',
-    visualLabel: 'Illustrative Customer-Search & Profile Alignment (Not Live Rankings)',
+    visualLabel: 'Illustrative Google Search & Listing Comparison (Not Live Rankings)',
     connectedSlugs: ['web-development', 'social-media'],
   },
   'influencer-marketing': {
     problem:
-      'Working with random accounts based solely on follower numbers often brings irrelevant views without genuine local interest or trust.',
+      'Paying random influencers just because they have a high follower count often brings views from people outside your city who never buy.',
     whyItMatters:
-      'People listen to creators whose taste, location, and everyday content already match their own lives. Fit and clarity matter far more than vanity numbers.',
+      'People trust local creators whose style, city, and audience already match the customers you want to reach.',
     solutionSummary:
-      'Careful creator discovery focused on audience relevance, structured outreach, clear content briefs, and deliverable review before anything goes live.',
+      'Finding local and niche creators who fit your business, handling the outreach and clear briefs, and reviewing every post before it goes live.',
     visualType: 'creator-fit',
-    visualLabel: 'Creator Alignment & Collaboration Workflow',
+    visualLabel: 'How Creator Collaborations Work',
     connectedSlugs: ['video-editing', 'paid-promotions'],
   },
 };

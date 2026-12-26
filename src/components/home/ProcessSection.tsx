@@ -20,7 +20,7 @@ const STEPS = [
   {
     num: '04',
     title: 'Manage',
-    desc: 'We handle the ongoing digital responsibilities included in your scope.',
+    desc: 'We handle the ongoing digital work you want us to take off your plate.',
   },
   {
     num: '05',
@@ -60,9 +60,9 @@ export const ProcessSection: React.FC = () => {
               </div>
               <div className="flex-1 pl-4 border-l-2 border-ink/25 space-y-1">
                 <span className="uppercase tracking-[0.14em] text-ink font-semibold block">
-                  Ongoing Digital Management
+                  Monthly / Ongoing Support
                 </span>
-                <span>Continuous updates, content publishing, campaigns, and review where agreed.</span>
+                <span>Regular updates, social posts, ad campaigns, and reviews whenever needed.</span>
               </div>
             </div>
           </div>

@@ -1,12 +1,11 @@
 import React from 'react';
 import { HeroSection } from '@/components/home/HeroSection';
-import { TruthChapter } from '@/components/home/TruthChapter';
-import { DiscoveryChapter } from '@/components/home/DiscoveryChapter';
-import { AttentionChapter } from '@/components/home/AttentionChapter';
-import { RecognitionChapter } from '@/components/home/RecognitionChapter';
+import { CustomerJourneyScene } from '@/components/home/CustomerJourneyScene';
+import { WebsiteWalkthroughScene } from '@/components/home/WebsiteWalkthroughScene';
+import { SocialFeedScene } from '@/components/home/SocialFeedScene';
+import { BrandWorldScene } from '@/components/home/BrandWorldScene';
 import { LiveExhibition } from '@/components/home/LiveExhibition';
 import { ConnectedTeamChapter } from '@/components/home/ConnectedTeamChapter';
-import { ProcessSection } from '@/components/home/ProcessSection';
 import { DirectContactSection } from '@/components/home/DirectContactSection';
 
 export default function HomePage() {
@@ -15,25 +14,16 @@ export default function HomePage() {
       <link
         rel="preload"
         as="image"
-        href="/projects/amrit-palace/desktop-md.webp"
-        media="(max-width: 640px)"
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        as="image"
-        href="/projects/amrit-palace/desktop.webp"
-        media="(min-width: 641px)"
+        href="/media/hero-bust-color.webp"
         fetchPriority="high"
       />
       <HeroSection />
-      <TruthChapter />
-      <DiscoveryChapter />
-      <AttentionChapter />
-      <RecognitionChapter />
+      <CustomerJourneyScene />
+      <WebsiteWalkthroughScene />
+      <SocialFeedScene />
+      <BrandWorldScene />
       <LiveExhibition />
       <ConnectedTeamChapter />
-      <ProcessSection />
       <DirectContactSection />
     </main>
   );

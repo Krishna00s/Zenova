@@ -9,7 +9,8 @@ import { CONTACT_CONFIG, getMailtoUrl } from '@/config/contact';
 import { ROUTES } from '@/constants/routes';
 import { SITE_CONFIG } from '@/config/site';
 import { PhoneShell, TabletShell } from '@/components/ui/DeviceShells';
-import { ArrowLeft, ArrowUpRight, Check, MessageSquare, Phone, Mail, Globe, MapPin, Coffee, Users, Megaphone } from 'lucide-react';
+import { CampaignPicture } from '@/components/ui/CampaignPicture';
+import { ArrowLeft, ArrowUpRight, Check, MessageSquare, Phone, Mail, Globe, MapPin } from 'lucide-react';
 
 export function generateStaticParams() {
   return SERVICES_LIST.map((service) => ({
@@ -103,36 +104,50 @@ function ServiceVisualDemo({ visualType, label }: { visualType: ServiceVisualTyp
   }
 
   if (visualType === 'video-craft' || visualType === 'social-rhythm') {
+    const imgSrc =
+      visualType === 'video-craft'
+        ? '/campaign/cedar-and-roast/product-pour-over.webp'
+        : '/campaign/cedar-and-roast/creator-tasting.webp';
+    const overlayCaption =
+      visualType === 'video-craft'
+        ? 'Single origin morning pour'
+        : 'Consistent weekly feed';
+
     return (
       <div className="bg-stone border border-ink/15 rounded-2xl p-6 sm:p-10 space-y-6">
         <p className="text-xs uppercase tracking-[0.16em] text-forest font-semibold">{label}</p>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-5 max-w-[230px] mx-auto w-full">
+          <div className="md:col-span-5 max-w-[240px] mx-auto w-full">
             <PhoneShell>
-              <div className="aspect-[9/14] p-4 flex flex-col justify-between bg-[#1E2D24] text-ivory">
-                <div className="flex items-center gap-2 text-xs">
-                  <Coffee className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
-                  <span className="font-semibold">Cedar &amp; Roast</span>
+              <div className="relative aspect-[9/14] overflow-hidden bg-forest-deep text-ivory">
+                <CampaignPicture
+                  src={imgSrc}
+                  alt={overlayCaption}
+                  width={896}
+                  height={1200}
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"
+                />
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 space-y-1">
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-sage block">
+                    Cedar &amp; Roast Concept
+                  </span>
+                  <p className="font-editorial text-2xl leading-tight">{overlayCaption}</p>
                 </div>
-                <p className="font-editorial text-2xl leading-tight">
-                  {visualType === 'video-craft'
-                    ? 'First three seconds built to stop the scroll.'
-                    : 'Consistent feed rhythm every week.'}
-                </p>
-                <span className="text-[11px] text-sage border-t border-white/15 pt-2">
-                  Illustrative concept frame
-                </span>
               </div>
             </PhoneShell>
           </div>
           <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-ivory border border-ink/12 rounded-xl p-5 space-y-1.5">
-              <span className="text-xs text-forest font-semibold">01 / Hook &amp; Pacing</span>
-              <p className="text-sm text-ink-muted">Clear visual opening and clean subtitles built for silent mobile viewing.</p>
+              <span className="text-xs text-forest font-semibold">01 / Attention &amp; Clarity</span>
+              <p className="text-sm text-ink-muted">A strong first 3 seconds with clean captions people can read even on mute.</p>
             </div>
             <div className="bg-ivory border border-ink/12 rounded-xl p-5 space-y-1.5">
-              <span className="text-xs text-forest font-semibold">02 / Consistent Style</span>
-              <p className="text-sm text-ink-muted">Unified colors and tone that match your website and store identity.</p>
+              <span className="text-xs text-forest font-semibold">02 / Matching Style</span>
+              <p className="text-sm text-ink-muted">Colors and look that match your website and shop so people recognize your brand.</p>
             </div>
           </div>
         </div>
@@ -141,29 +156,28 @@ function ServiceVisualDemo({ visualType, label }: { visualType: ServiceVisualTyp
   }
 
   const isCreator = visualType === 'creator-fit';
+  const conceptImg = isCreator
+    ? '/campaign/cedar-and-roast/creator-tasting.webp'
+    : '/campaign/cedar-and-roast/packaging-identity.webp';
   const steps = isCreator
-    ? ['01 Local Audience Fit Review', '02 Clear Content Brief', '03 Deliverable Check', '04 Coordinated Publishing']
+    ? ['01 Local Audience Check', '02 Clear Creator Brief', '03 Post Review Before Launch', '04 Coordinated Posting']
     : visualType === 'campaign-pacing'
-    ? ['01 Area & Audience Setup', '02 Clear Ad Creative', '03 Website / WhatsApp Handoff', '04 Regular Pacing Check']
-    : ['01 Clear Opening Hook', '02 Honest Offer Framing', '03 Brand Consistency', '04 Direct Action Cue'];
+    ? ['01 Local Area & Audience Setup', '02 Clear Ad Creative', '03 Website / WhatsApp Handoff', '04 Regular Budget & Ad Checks']
+    : ['01 Strong Opening Hook', '02 Honest Offer Message', '03 Recognizable Look', '04 Easy Way to Reach You'];
 
   return (
     <div className="bg-forest text-ivory rounded-2xl p-6 sm:p-10 space-y-6">
       <p className="text-xs uppercase tracking-[0.16em] text-sage font-semibold">{label}</p>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-5">
-          <TabletShell label="Illustrative Customer-Facing Concept">
-            <div className="w-full h-full bg-[#241813] text-ivory p-6 flex flex-col justify-between">
-              <div className="flex items-center gap-2 text-xs text-[#D5DECD]">
-                {isCreator ? <Users className="w-4 h-4" /> : <Megaphone className="w-4 h-4" />}
-                <span>Cedar &amp; Roast Concept</span>
-              </div>
-              <p className="font-editorial text-2xl sm:text-3xl leading-tight">
-                {isCreator
-                  ? 'Coordinated local creator visit with clear storytelling.'
-                  : 'Focused campaign creative aligned with your offer.'}
-              </p>
-            </div>
+          <TabletShell label="Cedar & Roast — Illustrative Concept">
+            <CampaignPicture
+              src={conceptImg}
+              alt={label}
+              width={1080}
+              height={806}
+              className="w-full h-full object-cover"
+            />
           </TabletShell>
         </div>
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -319,11 +333,11 @@ export default async function ServiceDetailPage({
           </div>
         </section>
 
-        {/* Connected Capabilities */}
+        {/* Works Well With */}
         {connectedServices.length > 0 && (
           <section className="pt-10 border-t border-ink/12 space-y-6">
             <p className="text-xs uppercase tracking-[0.18em] text-forest font-semibold">
-              Connected Capabilities
+              Often Paired With
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {connectedServices.map((rel) => (

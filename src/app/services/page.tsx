@@ -5,7 +5,8 @@ import { SERVICES_LIST } from '@/config/services';
 import { ROUTES } from '@/constants/routes';
 import { DirectContactSection } from '@/components/home/DirectContactSection';
 import { TabletShell, PhoneShell } from '@/components/ui/DeviceShells';
-import { ArrowUpRight, MapPin, Phone, Globe, Search, Coffee, TrendingUp, RefreshCw } from 'lucide-react';
+import { CampaignPicture } from '@/components/ui/CampaignPicture';
+import { ArrowUpRight, MapPin, Phone, Globe, Search, TrendingUp, RefreshCw } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -38,7 +39,7 @@ export default function ServicesPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-8 space-y-4">
             <p className="text-xs uppercase tracking-[0.2em] text-forest font-semibold">
-              Business Solutions &amp; Capabilities
+              What We Do
             </p>
             <h1 className="font-editorial text-[clamp(2.75rem,6vw,5.25rem)] tracking-[-0.02em] leading-[0.98]">
               Solutions built around <br />
@@ -47,13 +48,13 @@ export default function ServicesPage() {
           </div>
           <div className="lg:col-span-4 space-y-4">
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-              Businesses rarely need one isolated piece. We connect websites, search discovery, video content, advertising, and social presence around customer action.
+              Getting found online takes more than one piece. We handle your website, Google presence, videos, social media, and ads together so customers actually reach out.
             </p>
             <a
-              href="#all-capabilities"
+              href="#all-services"
               className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-forest font-semibold border-b border-forest pb-0.5 hover:opacity-75 transition-opacity"
             >
-              <span>All 7 capabilities</span>
+              <span>All 7 services</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -71,7 +72,7 @@ export default function ServicesPage() {
               Show up clearly when people search.
             </h2>
             <p className="text-sm sm:text-base text-ivory/75 leading-relaxed">
-              Accurate Google Business Profile details, structured website pages, and clear local search signals help customers find you and reach out without hesitation.
+              Up-to-date Google Business details, clear website pages, and local search setup help nearby customers find you and message or call right away.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
@@ -214,35 +215,42 @@ export default function ServicesPage() {
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
             <div className="sm:col-span-5 max-w-[240px] mx-auto w-full">
               <PhoneShell>
-                <div className="aspect-[9/14] p-4 flex flex-col justify-between bg-[#1E2D24] text-ivory">
-                  <div className="flex items-center gap-2 text-xs">
-                    <Coffee className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
-                    <span className="font-semibold">Cedar &amp; Roast</span>
-                  </div>
-                  <div className="space-y-2 my-auto">
+                <div className="relative aspect-[9/14] overflow-hidden bg-forest-deep text-ivory">
+                  <CampaignPicture
+                    src="/campaign/cedar-and-roast/creator-tasting.webp"
+                    alt="Illustrative social feed content frame"
+                    width={896}
+                    height={1200}
+                    className="w-full h-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none"
+                  />
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 space-y-1">
                     <span className="text-[10px] uppercase tracking-[0.14em] text-sage block">
                       Illustrative feed concept
                     </span>
                     <p className="font-editorial text-2xl leading-tight">
-                      Slow mornings start with fresh roast.
+                      Weekend coffee stop.
                     </p>
                   </div>
-                  <span className="text-[11px] text-sage border-t border-white/15 pt-2">
-                    Customer-facing vertical reel
-                  </span>
                 </div>
               </PhoneShell>
             </div>
 
-            <div className="sm:col-span-7 bg-[#241813] text-ivory rounded-2xl p-6 sm:p-8 space-y-5">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-[#D5DECD] block">
-                Illustrative Coordinated Brand Campaign
-              </span>
-              <h3 className="font-editorial text-3xl text-ivory">
-                Consistent colors, typography, and offer across posts, ads, and creators.
-              </h3>
-              <p className="text-xs sm:text-sm text-ivory/75 leading-relaxed">
-                Instead of random templates every week, your audience sees one unmistakable brand across social media, local creators, and promotions.
+            <div className="sm:col-span-7 space-y-4">
+              <div className="rounded-2xl overflow-hidden border border-ink/15 aspect-[16/10] bg-forest">
+                <CampaignPicture
+                  src="/campaign/cedar-and-roast/packaging-identity.webp"
+                  alt="Coordinated Cedar & Roast packaging and campaign concept"
+                  width={1080}
+                  height={806}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                Same colors, photos, and clear message across Instagram, ads, and packaging so everything people see builds trust in one recognizable brand.
               </p>
             </div>
           </div>
@@ -297,25 +305,25 @@ export default function ServicesPage() {
               </div>
             </div>
             <p className="text-sm text-ivory/80 leading-relaxed">
-              Agreed ongoing scopes include steady publishing, campaign pacing checks, and iterative improvements over time.
+              When we manage things monthly, we keep your posts going out regularly, check your ad budgets, and improve what brings enquiries.
             </p>
           </article>
         </div>
       </section>
 
-      {/* Compact Seven Capabilities Directory */}
-      <section id="all-capabilities" className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
+      {/* Compact Seven Services Directory */}
+      <section id="all-services" className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-ink/12">
           <div className="space-y-2">
             <p className="text-xs uppercase tracking-[0.2em] text-forest font-semibold">
-              Seven Connected Capabilities
+              Our 7 Services
             </p>
             <h2 className="font-sans font-semibold text-3xl sm:text-5xl tracking-[-0.03em]">
-              Choose what fits your stage.
+              Pick what your business needs.
             </h2>
           </div>
           <p className="text-sm text-ink-muted max-w-md">
-            Every discipline connects into one coherent presence or stands on its own.
+            Start with one service on its own, or let us handle everything together.
           </p>
         </div>
 
@@ -349,7 +357,7 @@ export default function ServicesPage() {
                     prefetch={false}
                     className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-forest text-ivory text-xs font-medium hover:bg-forest-deep transition-colors min-h-[44px]"
                   >
-                    <span>Explore capability</span>
+                    <span>See how it works</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                   <a

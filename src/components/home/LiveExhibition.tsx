@@ -8,6 +8,14 @@ import { ProjectPicture } from '@/components/ui/ProjectPicture';
 import { LaptopShell } from '@/components/ui/DeviceShells';
 import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 
+const PLAIN_SUMMARIES: Record<string, string> = {
+  'amrit-palace': 'Guests check rooms, dining, and wedding halls, then call or message to book.',
+  'arogya-path': 'Shoppers search herbal products, read what is inside, and order online.',
+  'ardan-renovations': 'Homeowners look at kitchen transformations and ask for an estimate.',
+  'royal-fitness-gym': 'Members compare gym plans, see equipment, and book a trial visit.',
+  'janta-hospital': 'Patients check departments, doctor timings, and tap once for emergencies.',
+};
+
 export const LiveExhibition: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const total = FEATURED_PROJECTS.length;
@@ -33,7 +41,6 @@ export const LiveExhibition: React.FC = () => {
       onKeyDown={handleKeyDown}
       className="relative w-full bg-forest text-ivory py-20 sm:py-28 lg:py-32 border-t border-ivory/10 overflow-hidden"
     >
-      {/* Subtle Directional Canopy Radial Glow */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
@@ -45,22 +52,16 @@ export const LiveExhibition: React.FC = () => {
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-          {/* Header Block (Orders 1st on Mobile, Left Top on Desktop via flex/grid grouping) */}
+          {/* Left Narrative */}
           <div className="lg:col-span-3 space-y-6 order-1">
-            <div className="space-y-3">
-              <p className="text-xs uppercase tracking-[0.2em] text-sage font-medium">
-                06 / Selected Work
-              </p>
-              <h2
-                id="exhibition-heading"
-                className="font-editorial text-[clamp(2.4rem,4.4vw,4.1rem)] tracking-[-0.02em] leading-[1.0] text-ivory"
-              >
-                Real websites. <br />
-                <span className="italic text-sage">Live in production.</span>
-              </h2>
-            </div>
+            <h2
+              id="exhibition-heading"
+              className="font-editorial text-[clamp(2.4rem,4.4vw,4.1rem)] tracking-[-0.02em] leading-[1.0] text-ivory"
+            >
+              Real websites. <br />
+              <span className="italic text-sage">Live on the web.</span>
+            </h2>
 
-            {/* Active Info Desktop (hidden on <lg so mobile puts device right after headline) */}
             <div key={`desktop-meta-${active.id}`} className="hidden lg:block pt-4 border-t border-ivory/15 space-y-4 zenova-exhibit-enter">
               <div className="flex items-center justify-between text-xs text-sage">
                 <span className="font-medium">{active.category}</span>
@@ -71,11 +72,10 @@ export const LiveExhibition: React.FC = () => {
                 {active.title}
               </h3>
 
-              <p className="text-sm text-ivory/80 leading-relaxed min-h-[3.75rem]">
-                {active.shortDescription}
+              <p className="text-sm text-ivory/85 leading-relaxed min-h-[3.25rem]">
+                {PLAIN_SUMMARIES[active.slug] || active.shortDescription}
               </p>
 
-              {/* Progress Track */}
               <div className="h-[2px] w-full bg-ivory/15 overflow-hidden" aria-hidden="true">
                 <div
                   className="h-full bg-sage transition-all duration-300"
@@ -90,16 +90,16 @@ export const LiveExhibition: React.FC = () => {
                   rel="noopener noreferrer"
                   className="group swiss-press inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ivory text-forest-deep text-xs font-semibold hover:bg-stone transition-colors min-h-[44px]"
                 >
-                  <span>View live website</span>
+                  <span>Visit live website</span>
                   <ArrowUpRight className="w-4 h-4 swiss-arrow" />
                 </a>
 
                 <Link
                   href={ROUTES.WORK.CASE_STUDY(active.slug)}
                   prefetch={false}
-                  className="text-xs uppercase tracking-[0.14em] text-sage hover:text-ivory border-b border-sage/50 pb-0.5 transition-colors"
+                  className="text-xs font-semibold text-sage hover:text-ivory border-b border-sage/50 pb-0.5 transition-colors"
                 >
-                  Details
+                  See details
                 </Link>
               </div>
 
@@ -109,14 +109,14 @@ export const LiveExhibition: React.FC = () => {
                   prefetch={false}
                   className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-ivory/75 hover:text-ivory transition-colors"
                 >
-                  <span>View all projects</span>
+                  <span>See all projects</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Center Dominant Perspective Device Showcase (~58% -> 7 cols on Desktop, 2nd on Mobile) */}
+          {/* Center Laptop Showcase */}
           <div className="lg:col-span-7 order-2" style={{ perspective: '1500px' }}>
             <div style={{ transform: 'rotateY(-4.5deg) rotateX(1.5deg)' }}>
               <LaptopShell sublabel={active.liveUrl.replace('https://', '')}>
@@ -124,7 +124,7 @@ export const LiveExhibition: React.FC = () => {
                   <ProjectPicture
                     desktopSrc={active.desktopPreview}
                     mediumSrc={active.desktopMedium}
-                    alt={`${active.title} live website showcase`}
+                    alt={`${active.title} live website`}
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -132,14 +132,16 @@ export const LiveExhibition: React.FC = () => {
             </div>
           </div>
 
-          {/* Mobile Active Info & Live Action (3rd on Mobile, hidden on Desktop) */}
-          <div className="lg:hidden order-3 space-y-4">
+          {/* Mobile Active Info */}
+          <div className="lg:hidden order-3 space-y-3">
             <div className="flex items-center justify-between text-xs text-sage">
               <span className="font-medium">{active.category}</span>
               <span className="text-ivory/65">{active.projectType}</span>
             </div>
             <h3 className="font-editorial text-3xl text-ivory">{active.title}</h3>
-            <p className="text-sm text-ivory/80 leading-relaxed">{active.shortDescription}</p>
+            <p className="text-sm text-ivory/85 leading-relaxed">
+              {PLAIN_SUMMARIES[active.slug] || active.shortDescription}
+            </p>
             <div className="h-[2px] w-full bg-ivory/15 overflow-hidden" aria-hidden="true">
               <div
                 className="h-full bg-sage transition-all duration-300"
@@ -148,9 +150,8 @@ export const LiveExhibition: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Selector Rail & Controls (~16% -> 2 cols on Desktop, 4th on Mobile) */}
+          {/* Selector Rail */}
           <div className="lg:col-span-2 order-4 flex flex-col items-center lg:items-end justify-between gap-4">
-            {/* Desktop Vertical Arrow Controls */}
             <div className="hidden lg:flex items-center gap-2">
               <button
                 type="button"
@@ -170,7 +171,6 @@ export const LiveExhibition: React.FC = () => {
               </button>
             </div>
 
-            {/* 5 Genuine Project Thumbnails */}
             <div
               role="tablist"
               aria-label="Select featured live website"
@@ -184,7 +184,7 @@ export const LiveExhibition: React.FC = () => {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    aria-label={`Inspect ${project.title}`}
+                    aria-label={`View ${project.title}`}
                     onClick={() => setActiveIndex(idx)}
                     className={`group relative aspect-[16/10] rounded-sm overflow-hidden border transition-all duration-300 cursor-pointer min-h-[38px] ${
                       isSelected
@@ -205,7 +205,6 @@ export const LiveExhibition: React.FC = () => {
               })}
             </div>
 
-            {/* Mobile Controls + Counter */}
             <div className="w-full lg:w-auto flex items-center justify-between lg:justify-end gap-3 pt-1">
               <div className="flex lg:hidden items-center gap-2">
                 <button
@@ -232,7 +231,7 @@ export const LiveExhibition: React.FC = () => {
             </div>
           </div>
 
-          {/* Mobile Live Website CTA (5th on Mobile) */}
+          {/* Mobile Live CTA */}
           <div className="lg:hidden order-5 flex flex-wrap items-center gap-4 pt-2 border-t border-ivory/15">
             <a
               href={active.liveUrl}
@@ -240,22 +239,22 @@ export const LiveExhibition: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ivory text-forest-deep text-xs font-semibold min-h-[44px]"
             >
-              <span>View live website</span>
+              <span>Visit live website</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
             <Link
               href={ROUTES.WORK.CASE_STUDY(active.slug)}
               prefetch={false}
-              className="text-xs uppercase tracking-[0.14em] text-sage border-b border-sage/50 pb-0.5"
+              className="text-xs font-semibold text-sage border-b border-sage/50 pb-0.5"
             >
-              Project details
+              See details
             </Link>
             <Link
               href={ROUTES.WORK.ROOT}
               prefetch={false}
-              className="text-xs uppercase tracking-[0.14em] text-ivory/75 ml-auto"
+              className="text-xs font-semibold text-ivory/80 ml-auto"
             >
-              All work →
+              All projects →
             </Link>
           </div>
         </div>

@@ -37,7 +37,7 @@ export default function WorkPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-10 border-b border-ink/12">
           <div className="lg:col-span-8 space-y-4">
             <p className="text-[11px] uppercase tracking-[0.22em] text-forest font-semibold">
-              Selected Work Exhibition
+              Our Work
             </p>
             <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl tracking-[-0.02em] leading-[0.98]">
               Real work. <br />
@@ -46,7 +46,7 @@ export default function WorkPage() {
           </div>
           <div className="lg:col-span-4">
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-              Every website here is deployed and publicly accessible, with clear distinctions between client builds and industry demonstrations. Inspect any project or visit the live site directly.
+              Every website here is live and working online — including client websites and example business demos. Open any project to learn more or visit the live site directly.
             </p>
           </div>
         </div>

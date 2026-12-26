@@ -1,226 +1,205 @@
-import React from 'react';
-import Link from 'next/link';
+'use client';
+
+import React, { useRef, useState } from 'react';
 import { getWhatsAppUrl } from '@/config/contact';
-import { ROUTES } from '@/constants/routes';
-import { HeroMotion } from '@/components/motion/MotionPrimitives';
-import { ProjectPicture } from '@/components/ui/ProjectPicture';
-import { LaptopShell, TabletShell } from '@/components/ui/DeviceShells';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Sculpture3DModel } from '@/components/home/Sculpture3DModel';
+import { ParallaxCardStrip } from '@/components/home/ParallaxCardStrip';
+import { ZenovaLogoIcon } from '@/components/ui/ZenovaLogoIcon';
 
 export const HeroSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Normalized cursor coordinates (-1..1) for 3D WebGL sculpture + stamp/UI parallax
+  const pointerNormRef = useRef({ x: 0, y: 0, active: false });
+  // Screen-space cursor coordinates for card marquee proximity physics
+  const pointerClientRef = useRef({ x: -9999, y: -9999, active: false });
+
+  // Subtle parallax offset on UI elements (bounded smoothly on mouse move)
+  const [uiOffset, setUiOffset] = useState({ x: 0, y: 0 });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+    pointerNormRef.current.x = Math.max(-1, Math.min(1, nx));
+    pointerNormRef.current.y = Math.max(-1, Math.min(1, ny));
+    pointerNormRef.current.active = true;
+
+    pointerClientRef.current.x = e.clientX;
+    pointerClientRef.current.y = e.clientY;
+    pointerClientRef.current.active = true;
+
+    setUiOffset({
+      x: pointerNormRef.current.x,
+      y: pointerNormRef.current.y,
+    });
+  };
+
+  const handlePointerLeave = () => {
+    pointerNormRef.current.active = false;
+    pointerClientRef.current.active = false;
+    setUiOffset({ x: 0, y: 0 });
+  };
+
   return (
-    <HeroMotion>
-      <section
-        aria-labelledby="hero-heading"
-        className="relative w-full bg-ivory text-ink pt-24 sm:pt-28 lg:pt-24 overflow-hidden"
-      >
-        {/* Desktop Diagonal Forest Field with Restrained Atmospheric Radial Light */}
+    <section
+      ref={sectionRef}
+      aria-labelledby="hero-heading"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative w-full h-[100svh] min-h-[680px] max-h-[920px] bg-[#EBECEB] text-[#141414] pt-20 sm:pt-24 overflow-hidden flex flex-col justify-between"
+    >
+      {/* Subtle Studio Cyclorama Radial Highlight Behind 3D Centerpiece */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 48%, rgba(255,255,255,0.72) 0%, rgba(235,236,235,0.2) 48%, rgba(226,227,225,0.5) 100%)',
+        }}
+      />
+
+      {/* Top Spatial Row: Left Masked Editorial Headline & Right Orbiting Studio Stamp */}
+      <div className="relative z-30 w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 pt-3 sm:pt-6 flex items-start justify-between gap-4 pointer-events-none">
+        {/* Left Stacked 3-Line Display Headline with Signature Masked Rise */}
+        <div
+          className="transition-transform duration-300 ease-out"
+          style={{
+            transform: `translate3d(${(-uiOffset.x * 8).toFixed(1)}px, ${(-uiOffset.y * 6).toFixed(1)}px, 0)`,
+          }}
+        >
+          <h1
+            id="hero-heading"
+            className="font-editorial text-[#141414] tracking-[-0.03em] leading-[0.88] text-[clamp(3.15rem,6.5vw,6.35rem)] select-none"
+          >
+            <span className="block overflow-hidden py-0.5">
+              <span className="zenova-mask-rise" style={{ animationDelay: '0ms' }}>
+                Don&apos;t
+              </span>
+            </span>
+            <span className="block overflow-hidden py-0.5">
+              <span className="zenova-mask-rise" style={{ animationDelay: '90ms' }}>
+                compete.
+              </span>
+            </span>
+            <span className="block overflow-hidden py-1 -mt-1">
+              <span className="zenova-mask-rise italic" style={{ animationDelay: '180ms' }}>
+                Stand apart.
+              </span>
+            </span>
+          </h1>
+          <p className="sm:hidden mt-3 text-xs leading-relaxed text-[#141414]/75 max-w-[260px]">
+            Websites, Google presence &amp; growth built directly by the core team, not handed down.
+          </p>
+        </div>
+
+        {/* Top-Right Rotating Circular Stamp Badge (Parallax Responsive) */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute top-0 right-0 bottom-0 w-[57%] bg-forest pointer-events-none"
-          style={{ clipPath: 'polygon(19% 0, 100% 0, 100% 100%, 0% 100%)' }}
+          className="hidden sm:flex shrink-0 mt-2 lg:mt-4 transition-transform duration-300 ease-out"
+          style={{
+            transform: `translate3d(${(uiOffset.x * 12).toFixed(1)}px, ${(uiOffset.y * 10).toFixed(1)}px, 0)`,
+          }}
         >
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(circle at 52% 48%, rgba(167,188,172,0.16) 0%, rgba(20,41,31,0) 58%)',
-            }}
-          />
-        </div>
-
-        {/* Fine Orbital Geometric Arc SVG Accent (Desktop) */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 600 600"
-          className="hidden lg:block absolute top-14 right-[14%] w-[480px] h-[480px] pointer-events-none text-sage/20"
-          fill="none"
-        >
-          <circle cx="300" cy="300" r="240" stroke="currentColor" strokeWidth="1" />
-        </svg>
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-14 sm:pb-20 lg:pb-24">
-          {/* Top Metadata */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-xs uppercase tracking-[0.18em] text-ink-muted lg:w-[42%]">
-            <span>Digital • Creative • Growth</span>
-          </div>
-          <div data-hero-rule className="h-px w-full lg:w-[42%] bg-ink/15" />
-
-          {/* Main Asymmetric Composition */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 pt-8 sm:pt-12 lg:pt-10 items-center">
-            {/* Left Typographic Column (~42%) */}
-            <div className="lg:col-span-5 space-y-6">
-              <h1
-                id="hero-heading"
-                className="font-editorial text-ink tracking-[-0.025em] leading-[0.94] text-[clamp(3.15rem,7.2vw,6.4rem)]"
+          <div className="relative w-24 h-24 lg:w-28 lg:h-28 flex items-center justify-center">
+            <svg
+              viewBox="0 0 120 120"
+              className="w-full h-full zenova-orbit-spin text-[#141414]"
+            >
+              <defs>
+                <path
+                  id="hero-stamp-circle"
+                  d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+                />
+              </defs>
+              <text
+                fill="currentColor"
+                fontSize="8.2"
+                fontWeight="700"
+                letterSpacing="2.0"
+                className="font-sans uppercase"
               >
-                DON&apos;T <br />
-                COMPETE. <br />
-                <span className="italic text-forest">STAND APART.</span>
-              </h1>
-
-              <div className="space-y-2 max-w-md">
-                <p className="font-sans text-base sm:text-lg font-medium text-ink leading-snug">
-                  You run your business. We build its presence.
-                </p>
-                <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-                  From Google searches to social feeds, we help your business get discovered and remembered.
-                </p>
-              </div>
-
-              {/* Primary & Secondary CTAs */}
-              <div className="pt-1 flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#truth"
-                  className="group swiss-press inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-forest text-ivory text-sm font-medium hover:bg-forest-deep transition-colors min-h-[44px]"
-                >
-                  <span>See what&apos;s possible</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </a>
-
-                <a
-                  href={getWhatsAppUrl("Hi Zenova, I'd like to discuss building my business presence.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group swiss-press inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-ink/25 bg-ivory text-ink text-sm font-medium hover:border-forest hover:bg-stone transition-colors min-h-[44px]"
-                >
-                  <span>Let&apos;s talk</span>
-                  <ArrowUpRight className="w-4 h-4 text-forest swiss-arrow" />
-                </a>
-              </div>
-
-              <div className="pt-4 border-t border-ink/12 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-[0.14em] text-ink-muted">
-                <span>Websites</span>
-                <span aria-hidden="true">/</span>
-                <span>Search</span>
-                <span aria-hidden="true">/</span>
-                <span>Content</span>
-                <span aria-hidden="true">/</span>
-                <span>Growth</span>
-              </div>
-            </div>
-
-            {/* Right Realistically Framed Device Stage (~58%) */}
-            <div className="lg:col-span-7 relative">
-              {/* Desktop Perspective Stage (lg+) */}
-              <div
-                className="hidden lg:block relative min-h-[520px] xl:min-h-[560px]"
-                style={{ perspective: '1500px' }}
-              >
-                {/* Layer B: Upper-Right Architectural Tablet — ARDAN Renovation */}
-                <div className="absolute top-0 right-0 w-[48%] z-10">
-                  <div style={{ transform: 'rotateY(-11deg) rotateX(4deg) rotateZ(2deg)' }}>
-                    <div data-hero-depth>
-                      <Link
-                        href={ROUTES.WORK.CASE_STUDY('ardan-renovations')}
-                        prefetch={false}
-                        className="group block transition-transform duration-500 hover:-translate-y-1.5"
-                      >
-                        <TabletShell label="ARDAN Renovation">
-                          <img
-                            src="/projects/ardan-renovations/desktop-md.webp"
-                            alt="ARDAN residential renovation website preview"
-                            width={640}
-                            height={400}
-                            loading="lazy"
-                            className="w-full h-full object-cover object-top"
-                          />
-                        </TabletShell>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Layer A: Dominant Floating Laptop — Amrit Palace (Crosses Diagonal Boundary) */}
-                <div className="relative z-20 w-[76%] pt-12 -ml-6 xl:-ml-10">
-                  <div style={{ transform: 'rotateY(-6deg) rotateX(3deg) rotateZ(-1.2deg)' }}>
-                    <Link
-                      href={ROUTES.WORK.CASE_STUDY('amrit-palace')}
-                      prefetch={false}
-                      className="group block"
-                    >
-                      <LaptopShell sublabel="amrit-palace-pi.vercel.app">
-                        <div data-hero-media className="w-full h-full">
-                          <ProjectPicture
-                            desktopSrc="/projects/amrit-palace/desktop.webp"
-                            mediumSrc="/projects/amrit-palace/desktop-md.webp"
-                            alt="Amrit Palace hotel and banquet website showcase"
-                            priority
-                            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-                          />
-                        </div>
-                      </LaptopShell>
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Layer C: Lower-Right Supporting Frame — Royal Fitness Gym */}
-                <div className="absolute bottom-2 right-2 w-[45%] z-30">
-                  <div style={{ transform: 'rotateY(-9deg) rotateX(2deg) rotateZ(-2deg)' }}>
-                    <div data-hero-depth>
-                      <Link
-                        href={ROUTES.WORK.CASE_STUDY('royal-fitness-gym')}
-                        prefetch={false}
-                        className="group block transition-transform duration-500 hover:-translate-y-1.5"
-                      >
-                        <TabletShell label="Royal Fitness Gym">
-                          <img
-                            src="/projects/royal-fitness-gym/desktop-md.webp"
-                            alt="Royal Fitness Gym website preview"
-                            width={640}
-                            height={400}
-                            loading="lazy"
-                            className="w-full h-full object-cover object-top"
-                          />
-                        </TabletShell>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Independent Mobile & Tablet Hero Composition (<1024px) */}
-              <div className="lg:hidden bg-forest p-5 sm:p-8 space-y-5">
-                <Link
-                  href={ROUTES.WORK.CASE_STUDY('amrit-palace')}
-                  prefetch={false}
-                  className="block group"
-                >
-                  <LaptopShell label="01 / Amrit Palace — Live Website" sublabel="Hospitality">
-                    <ProjectPicture
-                      desktopSrc="/projects/amrit-palace/desktop.webp"
-                      mediumSrc="/projects/amrit-palace/desktop-md.webp"
-                      alt="Amrit Palace hotel and banquet website showcase"
-                      priority
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </LaptopShell>
-                </Link>
-
-                {/* Supporting Project Strip */}
-                <div className="grid grid-cols-2 gap-3 pt-1">
-                  <Link
-                    href={ROUTES.WORK.CASE_STUDY('ardan-renovations')}
-                    prefetch={false}
-                    className="group block border border-ivory/15 bg-forest-deep p-2.5 text-ivory hover:border-sage transition-colors"
-                  >
-                    <span className="text-[11px] font-medium block truncate">ARDAN Renovation</span>
-                    <span className="text-[10px] text-sage">Website Demonstration →</span>
-                  </Link>
-                  <Link
-                    href={ROUTES.WORK.CASE_STUDY('royal-fitness-gym')}
-                    prefetch={false}
-                    className="group block border border-ivory/15 bg-forest-deep p-2.5 text-ivory hover:border-sage transition-colors"
-                  >
-                    <span className="text-[11px] font-medium block truncate">Royal Fitness Gym</span>
-                    <span className="text-[10px] text-sage">Website Demonstration →</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
+                <textPath href="#hero-stamp-circle" startOffset="0%" textLength="264">
+                  ALWAYS WE • FOCUSED FOR YOU •
+                </textPath>
+              </text>
+            </svg>
+            {/* Center 4-Point Compass Spark */}
+            <svg
+              viewBox="0 0 24 24"
+              className="w-5 h-5 text-[#141414] absolute transition-transform duration-500"
+              style={{
+                transform: `rotate(${(uiOffset.x * 18).toFixed(1)}deg)`,
+              }}
+              fill="currentColor"
+            >
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            </svg>
           </div>
         </div>
-      </section>
-    </HeroMotion>
+      </div>
+
+      {/* Mid Layer (z-10): Infinite Looping Card Strip Passing Behind Bust Neck & Shoulders */}
+      <div className="relative z-10 w-full mt-auto mb-6 sm:mb-8 lg:mb-10">
+        <ParallaxCardStrip pointerClientRef={pointerClientRef} />
+      </div>
+
+      {/* Foreground Centerpiece (z-20): Interactive Cursor-Responsive 3D Sculpture Anchored Flush to Bottom */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center">
+        <div
+          className="zenova-bust-settle w-[355px] h-[473px] -mb-[44px] translate-x-5 sm:translate-x-0 sm:w-[460px] sm:h-[613px] sm:-mb-[78px] lg:w-[590px] lg:h-[786px] lg:-mb-[108px] xl:w-[645px] xl:h-[860px] xl:-mb-[118px]"
+        >
+          <Sculpture3DModel pointerRef={pointerNormRef} />
+        </div>
+      </div>
+
+      {/* Bottom Spatial Row (z-30): Interactive Floating Amber CTA Pill Left & Editorial Note Right */}
+      <div className="relative z-30 w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 pb-5 sm:pb-7 lg:pb-9 flex items-end justify-between gap-4 pointer-events-none">
+        {/* Bottom-Left Floating Interactive CTA Pill ("You + Zenova | Book a call") */}
+        <div
+          className="pointer-events-auto transition-transform duration-300 ease-out"
+          style={{
+            transform: `translate3d(${(uiOffset.x * 7).toFixed(1)}px, ${(uiOffset.y * 5).toFixed(1)}px, 0)`,
+          }}
+        >
+          <a
+            href={getWhatsAppUrl("Hi Zenova! I saw your website and I'd like to book a quick call.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="zenova-pill-pop group inline-flex items-center gap-2.5 px-2.5 py-2 pr-4 rounded-full bg-[#F5B700] hover:bg-[#E2A800] text-[#111A15] shadow-[0_14px_30px_-10px_rgba(245,183,0,0.65)] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] min-h-[44px]"
+          >
+            <span className="inline-flex items-center -space-x-1">
+              <span className="w-7 h-7 rounded-md bg-[#111A15] text-[#EBECEB] text-[10px] font-bold flex items-center justify-center shadow-xs">
+                You
+              </span>
+              <span className="w-3.5 h-3.5 rounded-full bg-white text-[#111A15] text-[9px] font-bold flex items-center justify-center z-10 border border-[#F5B700]">
+                +
+              </span>
+              <span className="w-7 h-7 rounded-md bg-white flex items-center justify-center overflow-hidden shadow-xs">
+                <ZenovaLogoIcon variant="forest" size={20} />
+              </span>
+            </span>
+            <span className="font-sans text-xs sm:text-sm font-bold tracking-tight">
+              Book a call
+            </span>
+          </a>
+        </div>
+
+        {/* Bottom-Right Concise Micro-Note */}
+        <div
+          className="hidden sm:block text-right max-w-[230px] transition-transform duration-300 ease-out"
+          style={{
+            transform: `translate3d(${(-uiOffset.x * 6).toFixed(1)}px, ${(uiOffset.y * 5).toFixed(1)}px, 0)`,
+          }}
+        >
+          <p className="font-sans text-xs leading-[1.45] text-[#141414]/80 font-medium">
+            Websites, Google presence &amp; growth built directly by the core team, not handed down.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 };

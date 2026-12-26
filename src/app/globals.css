@@ -2,6 +2,9 @@
 
 @theme {
   --color-ivory: #F5F2E9;
+  --color-studio: #EBECEB;
+  --color-amber-brand: #F5B700;
+  --color-amber-hover: #E2A800;
   --color-stone: #ECE8DD;
   --color-mineral: #D5DECD;
   --color-forest: #14291F;
@@ -110,6 +113,61 @@ button:focus-visible {
 
 .zenova-panel-enter {
   animation: zenova-panel-in 320ms var(--ease-swiss) both;
+}
+
+@keyframes zenova-mask-rise {
+  from {
+    transform: translateY(104%) skewY(2.2deg);
+  }
+  to {
+    transform: translateY(0) skewY(0deg);
+  }
+}
+
+.zenova-mask-rise {
+  display: inline-block;
+  animation: zenova-mask-rise 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zenova-bust-settle {
+  from {
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zenova-bust-settle {
+  animation: zenova-bust-settle 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zenova-pill-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zenova-pill-pop {
+  animation: zenova-pill-pop 680ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+@keyframes zenova-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.zenova-orbit-spin {
+  animation: zenova-orbit-spin 20s linear infinite;
 }
 
 /* Swiss Motion Utilities */

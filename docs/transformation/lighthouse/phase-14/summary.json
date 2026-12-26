@@ -1,0 +1,106 @@
+[
+  {
+    "route": "home",
+    "path": "/",
+    "mobile": {
+      "perf": 89,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 907,
+      "lcpMs": 2857,
+      "tbtMs": 284,
+      "cls": 0,
+      "kb": 739
+    },
+    "desktop": {
+      "perf": 99,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 267,
+      "lcpMs": 606,
+      "tbtMs": 13,
+      "cls": 0,
+      "kb": 1188
+    }
+  },
+  {
+    "route": "services",
+    "path": "/services/",
+    "mobile": {
+      "perf": 99,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 905,
+      "lcpMs": 905,
+      "tbtMs": 144,
+      "cls": 0,
+      "kb": 330
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 255,
+      "lcpMs": 255,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 437
+    }
+  },
+  {
+    "route": "work",
+    "path": "/work/",
+    "mobile": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 907,
+      "lcpMs": 1432,
+      "tbtMs": 22,
+      "cls": 0,
+      "kb": 360
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 245,
+      "lcpMs": 525,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 883
+    }
+  },
+  {
+    "route": "about",
+    "path": "/about/",
+    "mobile": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 905,
+      "lcpMs": 905,
+      "tbtMs": 79,
+      "cls": 0,
+      "kb": 276
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 246,
+      "lcpMs": 246,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 276
+    }
+  }
+]

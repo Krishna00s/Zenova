@@ -126,7 +126,7 @@ export default function ContactPage() {
                 Direct conversation, clear scope.
               </p>
               <p className="text-sm text-ivory/80 leading-relaxed">
-                Tell us what your business offers, what feels missing online today, and whether you need a one-time build or ongoing digital management.
+                Tell us what your business offers, what you want more customers to notice, and whether you need a single project or ongoing monthly help.
               </p>
             </div>
 

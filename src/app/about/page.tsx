@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BRAND_CONFIG } from '@/config/brand';
 import { ROUTES } from '@/constants/routes';
+import { ProcessSection } from '@/components/home/ProcessSection';
 import { DirectContactSection } from '@/components/home/DirectContactSection';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -42,8 +43,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Human Company Story (Typographic Composition — No Stock Office Photos or Duplicate Screenshots) */}
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 border-b border-ink/12">
+      {/* Human Company Story */}
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-5 space-y-4">
           <p className="text-xs uppercase tracking-[0.2em] text-forest font-semibold">
             Why We Exist
@@ -58,7 +59,7 @@ export default function AboutPage() {
             Many business owners build something genuinely valuable, then struggle to explain it online because their website, search listing, videos, and social pages were made at different times by different people.
           </p>
           <p>
-            We prefer working directly with the owner or founder so nothing gets lost in translation. When you talk with us, you are speaking directly with the people designing your website, shaping your videos, and refining how customers find you.
+            When you work with Zenova, you talk directly with the people building your website, creating your videos, and helping customers find you — with clear conversation and honest work.
           </p>
           <div className="pt-4 flex flex-wrap gap-6">
             <Link
@@ -74,38 +75,38 @@ export default function AboutPage() {
               prefetch={false}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-forest transition-colors"
             >
-              <span>Explore business solutions</span>
+              <span>See all services</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Four Natural Operating Principles */}
-      <section className="w-full bg-stone py-16 sm:py-24">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="mb-12 space-y-2">
+      {/* Preserved 5-Stage Collaboration Timeline (Moved cleanly from Homepage) */}
+      <ProcessSection />
+
+      {/* Four Natural Operating Principles (Editorial List, No Card Grid Clutter) */}
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 border-t border-ink/12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4 space-y-2">
             <p className="text-xs uppercase tracking-[0.2em] text-forest font-semibold">
               What Guides Us
             </p>
-            <h2 className="font-sans font-semibold text-3xl sm:text-5xl tracking-[-0.03em]">
-              How we work with you.
+            <h2 className="font-editorial text-4xl sm:text-5xl leading-tight text-ink">
+              Our principles.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-ink/12">
+          <div className="lg:col-span-8 divide-y divide-ink/12 border-t border-b border-ink/12">
             {BRAND_CONFIG.principles.map((p, idx) => (
-              <div
-                key={p.title}
-                className="p-8 border-r border-b border-ink/12 space-y-4 bg-ivory"
-              >
-                <span className="text-xs text-forest font-semibold block">
+              <div key={p.title} className="py-6 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline">
+                <span className="sm:col-span-1 text-xs font-semibold text-forest">
                   0{idx + 1}
                 </span>
-                <h3 className="font-sans text-xl sm:text-2xl font-semibold text-ink">
+                <h3 className="sm:col-span-4 font-sans text-xl font-semibold text-ink">
                   {p.title}
                 </h3>
-                <p className="text-sm text-ink-muted leading-relaxed">
+                <p className="sm:col-span-7 text-sm text-ink-muted leading-relaxed">
                   {p.description}
                 </p>
               </div>

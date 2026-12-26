@@ -1,0 +1,68 @@
+{
+  "home": {
+    "mobile": {
+      "perf": 92,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "lcpMs": 3412,
+      "tbtMs": 23,
+      "cls": 0,
+      "kb": 421
+    },
+    "desktop": {
+      "perf": 99,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "lcpMs": 833,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 778
+    }
+  },
+  "services": {
+    "mobile": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "lcpMs": 906,
+      "tbtMs": 20,
+      "cls": 0,
+      "kb": 435
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "lcpMs": 246,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 435
+    }
+  },
+  "about": {
+    "mobile": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "lcpMs": 755,
+      "tbtMs": 32,
+      "cls": 0,
+      "kb": 274
+    },
+    "desktop": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "lcpMs": 205,
+      "tbtMs": 0,
+      "cls": 0,
+      "kb": 274
+    }
+  }
+}
