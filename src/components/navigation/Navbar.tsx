@@ -53,7 +53,7 @@ export const Navbar: React.FC = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         isHome
           ? scrolled
-            ? 'bg-[#EBECEB]/90 backdrop-blur-md border-b border-black/10'
+            ? 'bg-ivory/92 backdrop-blur-md border-b border-ink/10'
             : 'bg-transparent border-b border-transparent'
           : scrolled
             ? 'bg-ivory/95 backdrop-blur-md border-b border-ink/12'
@@ -61,15 +61,15 @@ export const Navbar: React.FC = () => {
       }`}
     >
       <div className="max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
-        {/* Brand Identity Matching Figma Reference */}
+        {/* Brand Identity */}
         <Link
           href={ROUTES.HOME}
           prefetch={false}
-          className="inline-flex items-center gap-2 text-[#141414] hover:opacity-80 transition-opacity min-h-[44px]"
+          className="inline-flex items-center gap-2 text-forest hover:opacity-80 transition-opacity min-h-[44px]"
           aria-label="Zenova Enterprises Home"
         >
           <ZenovaLogoIcon variant="amber" size={26} />
-          <span className="font-editorial text-xl sm:text-2xl tracking-[-0.02em] text-[#141414]">
+          <span className="font-editorial text-xl sm:text-2xl tracking-[-0.02em] text-forest">
             Zenova<sup className="font-sans text-[10px] font-semibold ml-0.5">&reg;</sup>
           </span>
         </Link>
@@ -84,7 +84,7 @@ export const Navbar: React.FC = () => {
                 href={item.href}
                 prefetch={false}
                 className={`group text-sm tracking-tight transition-colors py-1.5 relative inline-flex items-center gap-1.5 ${
-                  active ? 'text-[#141414] font-semibold' : 'text-[#141414]/80 hover:text-[#141414] font-medium'
+                  active ? 'text-forest font-semibold' : 'text-forest/80 hover:text-forest font-medium'
                 }`}
               >
                 {active && (

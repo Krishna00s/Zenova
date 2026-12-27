@@ -14,7 +14,7 @@ export default function HomePage() {
       <link
         rel="preload"
         as="image"
-        href="/media/hero-bust-color.webp"
+        href="/media/hero-mannequin-color.webp"
         fetchPriority="high"
       />
       <HeroSection />
